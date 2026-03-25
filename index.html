@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boateng Stanley Amoah — Scriptwriter</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d0b;
+    --paper: #f5f0e8;
+    --cream: #ede7d5;
+    --gold: #b8963e;
+    --gold-light: #d4af60;
+    --rust: #8b3a2f;
+    --sage: #4a5c4e;
+    --muted: #7a7060;
+    --line: rgba(13,13,11,0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── GRAIN OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999; opacity: .5;
+  }
+
+  /* ── CURSOR ── */
+  body { cursor: crosshair; }
+  a, button { cursor: pointer; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 3rem;
+    background: rgba(245,240,232,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--muted);
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 4rem 6rem 6rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.8rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-tag::before {
+    content: ''; display: inline-block;
+    width: 36px; height: 1px; background: var(--gold);
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 6vw, 6.5rem);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.3rem;
+  }
+
+  .hero-name .italic-line {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--gold);
+  }
+
+  .hero-subtitle {
+    font-size: 1.25rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--muted);
+    margin: 1.5rem 0 2.5rem;
+    max-width: 380px;
+  }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.3rem;
+  }
+
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem;
+  }
+
+  .hero-graphic {
+    width: 100%;
+    max-width: 480px;
+    aspect-ratio: 3/4;
+    position: relative;
+  }
+
+  .script-card {
+    position: absolute;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 2.5rem;
+    border-radius: 2px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    line-height: 1.9;
+    width: 85%;
+    box-shadow: 20px 20px 60px rgba(0,0,0,0.25);
+    animation: float 6s ease-in-out infinite;
+  }
+  .script-card:nth-child(2) {
+    top: 20%; right: -5%;
+    background: var(--cream);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    font-size: 0.65rem;
+    padding: 1.8rem;
+    animation: float 6s ease-in-out infinite reverse;
+    animation-delay: 1s;
+    box-shadow: 12px 12px 40px rgba(0,0,0,0.1);
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50% { transform: translateY(-12px) rotate(0.5deg); }
+  }
+
+  .script-card .sc-header {
+    color: var(--gold-light);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-size: 0.6rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    padding-bottom: 0.6rem;
+  }
+  .script-card.light .sc-header { color: var(--gold); border-color: var(--line); }
+
+  /* ── SECTION BASE ── */
+  section { padding: 7rem 6rem; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 3rem;
+  }
+  .section-label::after {
+    content: ''; flex: 1; height: 1px; background: var(--line); max-width: 80px;
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    background: var(--ink);
+    color: var(--paper);
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 6rem;
+    padding: 7rem 6rem;
+  }
+  .about .section-label { color: var(--gold-light); }
+  .about .section-label::after { background: rgba(255,255,255,0.1); }
+
+  .about-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3vw, 3.2rem);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.25;
+  }
+
+  .about-body { color: rgba(245,240,232,0.75); font-weight: 300; font-size: 1.05rem; }
+  .about-body p + p { margin-top: 1.2rem; }
+
+  .skills-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem; margin-top: 2.5rem;
+  }
+  .skill-chip {
+    border: 1px solid rgba(245,240,232,0.2);
+    padding: 0.7rem 1.1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.6);
+    transition: all .25s;
+  }
+  .skill-chip:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── SCRIPTS ── */
+  .scripts-section { background: var(--cream); }
+  .scripts-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 3.5vw, 4rem);
+    font-weight: 900;
+    margin-bottom: 4rem;
+    max-width: 600px;
+  }
+
+  .scripts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+
+  .script-item {
+    background: var(--paper);
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform .3s ease;
+    cursor: pointer;
+  }
+  .script-item::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gold);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform .35s ease;
+  }
+  .script-item:hover::before { transform: scaleX(1); }
+  .script-item:hover { transform: translateY(-4px); }
+
+  .script-item.sport { border-bottom: 2px solid var(--rust); }
+  .script-item.doc { border-bottom: 2px solid var(--sage); }
+
+  .script-genre {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .genre-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+  }
+  .sport .genre-dot { background: var(--rust); }
+  .doc .genre-dot { background: var(--sage); }
+  .sport .script-genre { color: var(--rust); }
+  .doc .script-genre { color: var(--sage); }
+
+  .script-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.8rem;
+  }
+
+  .script-logline {
+    font-size: 0.95rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+
+  .script-excerpt-toggle {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: none; border: 1px solid var(--ink);
+    padding: 0.55rem 1.1rem;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .script-excerpt-toggle:hover { background: var(--ink); color: var(--paper); }
+
+  .script-excerpt {
+    display: none;
+    margin-top: 1.8rem;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    line-height: 2;
+    border-radius: 2px;
+    white-space: pre-line;
+  }
+  .script-excerpt.open { display: block; animation: fadeSlide .3s ease; }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .excerpt-meta {
+    display: flex; gap: 2rem;
+    margin-bottom: 1.2rem; padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(245,240,232,0.12);
+    font-size: 0.6rem; color: var(--gold-light); letter-spacing: 0.15em;
+  }
+
+  /* ── SERVICES ── */
+  .services {
+    padding: 7rem 6rem;
+    display: grid; grid-template-columns: 1fr 2fr; gap: 6rem; align-items: start;
+  }
+  .services-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem; font-weight: 900;
+    position: sticky; top: 120px;
+  }
+  .services-list { display: flex; flex-direction: column; gap: 0; }
+  .service-row {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .service-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; color: var(--muted); padding-top: 0.3rem;
+  }
+  .service-content { flex: 1; padding: 0 2rem; }
+  .service-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem;
+  }
+  .service-desc { font-size: 0.95rem; color: var(--muted); font-weight: 300; }
+  .service-price {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; color: var(--gold); text-align: right; white-space: nowrap;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── CONTACT ── */
+  .contact {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 8rem 6rem;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+  }
+  .contact .section-label { color: var(--gold-light); justify-content: center; }
+  .contact .section-label::after { background: rgba(255,255,255,0.1); }
+
+  .contact-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 5.5rem);
+    font-weight: 900;
+    max-width: 700px;
+    line-height: 1.05;
+    margin: 1rem 0 3rem;
+  }
+  .contact-heading em { font-style: italic; color: var(--gold); }
+
+  .contact-email {
+    font-family: 'DM Mono', monospace;
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    color: var(--paper);
+    text-decoration: none;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 3px;
+    transition: color .2s;
+  }
+  .contact-email:hover { color: var(--gold); }
+
+  .contact-socials {
+    display: flex; gap: 2rem; margin-top: 3rem;
+    list-style: none;
+  }
+  .contact-socials a {
+    font-family: 'DM Mono', monospace; font-size: 0.65rem;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(245,240,232,0.45); text-decoration: none;
+    transition: color .2s;
+  }
+  .contact-socials a:hover { color: var(--gold-light); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    border-top: 1px solid rgba(245,240,232,0.08);
+    padding: 1.8rem 6rem;
+    display: flex; justify-content: space-between; align-items: center;
+    color: rgba(245,240,232,0.3);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase;
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.8rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; padding: 100px 0 4rem; }
+    .hero-left { padding: 2rem 1.8rem; }
+    .hero-right { display: none; }
+    section { padding: 5rem 1.8rem; }
+    .about { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 1.8rem; }
+    .scripts-grid { grid-template-columns: 1fr; }
+    .services { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 1.8rem; }
+    .services-heading { position: static; font-size: 2rem; }
+    .contact { padding: 5rem 1.8rem; }
+    footer { padding: 1.5rem 1.8rem; flex-direction: column; gap: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Boateng Stanley Amoah</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#scripts">Scripts</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Scriptwriter & Narrative Architect</div>
+    <h1 class="hero-name">
+      Stanley<br>
+      <span class="italic-line">Amoah</span>
+    </h1>
+    <p class="hero-subtitle">Crafting stories that move — from the stadium to the screen.</p>
+
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">1+</div>
+        <div class="stat-label">Years Writing</div>
+      </div>
+      <div>
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Produced Scripts</div>
+      </div>
+      <div>
+        <div class="stat-num">0</div>
+        <div class="stat-label">Award Wins</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-graphic">
+      <div class="script-card">
+        <div class="sc-header">INT. LOCKER ROOM — NIGHT</div>
+COACH BOATENG stands before his team,
+sweat-soaked jerseys, sixty seconds left.
+
+COACH
+(barely a whisper)
+They wrote us off in August.
+This is our reply.
+
+Silence. Then a slow, steady clap begins.
+      </div>
+      <div class="script-card light">
+        <div class="sc-header sc-header-light">V.O. — DOCUMENTARY</div>
+The lake had not seen rain in four hundred
+days. And yet, Amara returned each morning
+with her net — not out of hope, but habit.
+
+NARRATOR (V.O.)
+Some stories don't end.
+They only change shape.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="reveal">
+    <div class="section-label">About</div>
+    <h2 class="about-heading">Words built to be felt, not just heard.</h2>
+  </div>
+  <div class="reveal">
+    <div class="about-body">
+      <p>I'm Boateng Stanley Amoah — a Ghanaian scriptwriter with over a decade of experience shaping stories across sport, documentary, drama, and broadcast media. My work lives at the intersection of truth and tension, where real events become unforgettable narratives.</p>
+      <p>From match-day feature scripts for African football clubs to long-form documentaries on environmental resilience, I write with a deep respect for subject matter and a restless eye for the scene that changes everything.</p>
+      <p>I've collaborated with broadcasters, production houses, NGOs, and independent filmmakers across West Africa and Europe — always bringing the same obsessive attention to structure, voice, and the perfectly timed beat of silence.</p>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-chip">Sports Narratives</div>
+      <div class="skill-chip">Documentary Scripts</div>
+      <div class="skill-chip">Broadcast Writing</div>
+      <div class="skill-chip">Short Films</div>
+      <div class="skill-chip">Voiceover Copy</div>
+      <div class="skill-chip">Story Consulting</div>
+    </div>
+  </div>
+</section>
+
+<!-- SCRIPTS -->
+<section class="scripts-section" id="scripts">
+  <div class="reveal">
+    <div class="section-label">Selected Work</div>
+    <h2 class="scripts-heading">Scripts that have found their audience.</h2>
+  </div>
+
+  <div class="scripts-grid reveal">
+
+    <!-- SPORT 1 -->
+    <div class="script-item sport">
+      <div class="script-genre"><span class="genre-dot"></span>Sport · Feature Script</div>
+      <h3 class="script-title">The Eighty-Ninth Minute</h3>
+      <p class="script-logline">A veteran striker's final season — and the secret injury he's hiding from everyone, including himself.</p>
+      <button class="script-excerpt-toggle" onclick="toggleExcerpt(this)">Read Excerpt</button>
+      <div class="script-excerpt">
+        <div class="excerpt-meta">
+          <span>GENRE: SPORTS DRAMA</span>
+          <span>PAGES: 94</span>
+          <span>FORMAT: FEATURE FILM</span>
+        </div>INT. PHYSIO ROOM — DAWN
+
+A single fluorescent tube flickers. KWEKU ANSA (38) sits alone on a treatment table, right knee wrapped in ice. He stares at the X-ray held up to the light — the kind of stare that has long since moved past denial.
+
+PHYSIO (O.S.)
+Kweku. The team bus leaves in twenty.
+
+He lowers the X-ray. Folds it precisely. Pockets it.
+
+KWEKU
+(to himself)
+One more. Just one more.
+
+EXT. ACCRA SPORTS STADIUM — CONTINUOUS
+
+The pitch is pristine. Morning dew catches the floodlights. Kweku emerges from the tunnel, alone, and stands at the center circle.
+
+He doesn't run. He just stands there — listening to a stadium that holds fifty thousand echoes of who he used to be.
+
+NARRATOR (V.O.)
+There is no such thing as a graceful exit in football. There is only the moment you decide the pain is worth it — and the moment you decide it isn't.
+
+Kweku takes a slow breath.
+
+He runs.
+
+SMASH CUT TO TITLE: THE EIGHTY-NINTH MINUTE
+      </div>
+    </div>
+
+    <!-- DOC 1 -->
+    <div class="script-item doc">
+      <div class="script-genre"><span class="genre-dot"></span>Documentary · Long-form</div>
+      <h3 class="script-title">Still Water</h3>
+      <p class="script-logline">Inside the vanishing fishing communities of Ghana's Volta Lake — and the women refusing to disappear with it.</p>
+      <button class="script-excerpt-toggle" onclick="toggleExcerpt(this)">Read Excerpt</button>
+      <div class="script-excerpt">
+        <div class="excerpt-meta">
+          <span>GENRE: ENVIRONMENTAL DOCUMENTARY</span>
+          <span>RUNTIME: 52 MIN</span>
+          <span>FORMAT: TV / STREAMING</span>
+        </div>OPENING SEQUENCE
+
+FADE IN:
+
+EXT. VOLTA LAKE, AFRAM PLAINS — SUNRISE
+
+A dugout canoe cuts through mist so thick it looks like smoke. The figure at the paddle is ABENA ASANTE (62) — weathered hands, a gaze that has long since stopped searching the water for fish and started studying it for memory.
+
+NARRATOR (V.O.)
+The Volta Lake was born from a dam. Not from rain. Not from rivers. From a decision made in 1964 by men who never had to live beside it.
+
+ABENA (speaking Twi, subtitled)
+My mother's village is down there somewhere. Thirty feet below. Sometimes, when the water is very still, I think I can see the roof.
+
+She trails her hand in the water. Holds it there.
+
+NARRATOR (V.O.)
+Eighty thousand people were relocated. They were told it was progress.
+
+CUT TO: ARCHIVAL FOOTAGE — 1964
+
+Black and white. Families loading possessions onto government trucks. Children watching their homes shrink through rear windows.
+
+NARRATOR (V.O.)
+Sixty years later, their grandchildren are being asked to move again — this time, by the lake itself.
+      </div>
+    </div>
+
+    <!-- SPORT 2 -->
+    <div class="script-item sport">
+      <div class="script-genre"><span class="genre-dot"></span>Sport · TV Series Pilot</div>
+      <h3 class="script-title">Second Season</h3>
+      <p class="script-logline">A newly promoted Ghanaian football club navigates the Premier League — and the corruption lurking in its boardroom.</p>
+      <button class="script-excerpt-toggle" onclick="toggleExcerpt(this)">Read Excerpt</button>
+      <div class="script-excerpt">
+        <div class="excerpt-meta">
+          <span>GENRE: SPORT DRAMA SERIES</span>
+          <span>EPISODES: PILOT (48 MIN)</span>
+          <span>FORMAT: STREAMING SERIES</span>
+        </div>INT. BOARD ROOM, GOLDEN EAGLES FC — DAY
+
+A glass-walled room overlooking a training pitch. CHAIRMAN ADJEI-MENSAH (58) pours two glasses of whisky. Across from him: DANIEL OWUSU (34), the new head coach — sharp suit, sharper eyes.
+
+CHAIRMAN
+The investors want European players. They say it brings prestige.
+
+DANIEL
+The players we have are fine. They just need time.
+
+CHAIRMAN
+(sliding one glass across)
+Time is what we don't have.
+
+Daniel doesn't touch the glass.
+
+DANIEL
+Then let me do my job.
+
+A long silence. The Chairman smiles — the kind that doesn't mean what it looks like.
+
+CHAIRMAN
+Of course. That's exactly what I want.
+
+CUT TO:
+
+EXT. TRAINING PITCH — CONTINUOUS
+
+Seen through the boardroom glass, thirty players run drills — unaware that their futures are being decided twelve feet above them.
+
+DANIEL (V.O.)
+In football, everyone tells you they want you to succeed. The trick is figuring out who means it.
+      </div>
+    </div>
+
+    <!-- DOC 2 -->
+    <div class="script-item doc">
+      <div class="script-genre"><span class="genre-dot"></span>Documentary · Short-form</div>
+      <h3 class="script-title">The Weight of Gold</h3>
+      <p class="script-logline">An intimate portrait of three Olympic athletes from West Africa navigating the mental health crisis that followed their medals.</p>
+      <button class="script-excerpt-toggle" onclick="toggleExcerpt(this)">Read Excerpt</button>
+      <div class="script-excerpt">
+        <div class="excerpt-meta">
+          <span>GENRE: SPORT / MENTAL HEALTH DOC</span>
+          <span>RUNTIME: 28 MIN</span>
+          <span>FORMAT: SHORT-FORM / FESTIVAL</span>
+        </div>COLD OPEN
+
+BLACK SCREEN.
+
+The sound of a crowd — distant, euphoric.
+
+Then silence.
+
+AMARA (V.O.)
+(quietly)
+The loudest it ever got in my head was the night I won.
+
+FADE IN:
+
+INT. AMARA DIALLO'S APARTMENT — PRESENT DAY
+
+Small. Tidy. One framed photograph on the wall — a sprint finish, arms raised, mouth open in a scream of joy.
+
+AMARA DIALLO (29) sits at a kitchen table. She holds a coffee mug with both hands.
+
+AMARA
+Everyone kept calling it the best night of my life. And I kept thinking — then why do I feel like this?
+
+She looks directly at camera. Doesn't look away.
+
+AMARA (CONT'D)
+I smiled for fourteen hours straight. I went home and I cried for three weeks. And I didn't tell anyone.
+
+NARRATOR (V.O.)
+The International Olympic Committee tracks medals, records, and times. It does not track what happens after the lights go out.
+
+TITLE CARD: THE WEIGHT OF GOLD
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="reveal">
+    <div class="section-label">What I Offer</div>
+    <h2 class="services-heading">Services & Rates</h2>
+  </div>
+
+  <div class="services-list reveal">
+    <div class="service-row">
+      <span class="service-num">01</span>
+      <div class="service-content">
+        <div class="service-name">Feature Film Script</div>
+        <div class="service-desc">Full original screenplay, 80–120 pages. Includes two revision rounds and a final polish pass.</div>
+      </div>
+      <div class="service-price">From $3,500</div>
+    </div>
+    <div class="service-row">
+      <span class="service-num">02</span>
+      <div class="service-content">
+        <div class="service-name">Documentary Script</div>
+        <div class="service-desc">Short or long-form. Research integration, narration writing, interview scaffolding.</div>
+      </div>
+      <div class="service-price">From $1,800</div>
+    </div>
+    <div class="service-row">
+      <span class="service-num">03</span>
+      <div class="service-content">
+        <div class="service-name">TV Pilot / Series Bible</div>
+        <div class="service-desc">Pilot episode script plus a full series bible: world, characters, episode arcs for 2 seasons.</div>
+      </div>
+      <div class="service-price">From $2,800</div>
+    </div>
+    <div class="service-row">
+      <span class="service-num">04</span>
+      <div class="service-content">
+        <div class="service-name">Script Consultation</div>
+        <div class="service-desc">Structural notes, line-level feedback, and a 60-minute call to walk through recommendations.</div>
+      </div>
+      <div class="service-price">$350 / script</div>
+    </div>
+    <div class="service-row">
+      <span class="service-num">05</span>
+      <div class="service-content">
+        <div class="service-name">Broadcast & Voiceover Copy</div>
+        <div class="service-desc">Sports promos, event openers, documentary narrations, and broadcast packages.</div>
+      </div>
+      <div class="service-price">From $400</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-label">Get In Touch</div>
+  <h2 class="contact-heading">Let's build something <em>worth watching.</em></h2>
+  <a class="contact-email" href="mailto:boatengstanley80@gmail.com">boatengstanley80@gmail.com</a>
+  <ul class="contact-socials">
+    <li><a href="#">LinkedIn</a></li>
+    <li><a href="#">IMDb</a></li>
+    <li><a href="#">Instagram</a></li>
+    <li><a href="#">Download CV</a></li>
+  </ul>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Boateng Stanley Amoah. All rights reserved.</span>
+  <span>Accra, Ghana &nbsp;·&nbsp; Available Worldwide</span>
+</footer>
+
+<script>
+  // Excerpt toggle
+  function toggleExcerpt(btn) {
+    const excerpt = btn.nextElementSibling;
+    const isOpen = excerpt.classList.contains('open');
+    excerpt.classList.toggle('open', !isOpen);
+    btn.textContent = isOpen ? 'Read Excerpt' : 'Close Excerpt';
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
